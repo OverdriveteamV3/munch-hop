@@ -34,7 +34,7 @@ export function DesktopSidebar({ items, homeHref }: DesktopSidebarProps) {
               className={cn(
                 "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-accent text-mh-primary"
+                  ? "bg-mh-primary-soft font-semibold text-mh-primary"
                   : "text-muted-foreground hover:bg-muted hover:text-mh-text",
               )}
             >

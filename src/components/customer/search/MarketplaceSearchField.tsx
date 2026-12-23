@@ -58,7 +58,7 @@ export function MarketplaceSearchField({
 
   return (
     <div ref={wrapperRef} className={cn("relative w-full", className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <Search className="pointer-events-none absolute top-1/2 left-4 z-10 h-5 w-5 -translate-y-1/2 text-mh-primary" />
       <Input
         value={query}
         onChange={(e) => {
@@ -69,9 +69,9 @@ export function MarketplaceSearchField({
         onKeyDown={(e) => {
           if (e.key === "Enter") submit(query);
         }}
-        placeholder="Search products, stores and food"
+        placeholder="Search food, groceries, drinks…"
         autoFocus={autoFocus}
-        className="h-11 min-h-[44px] w-full rounded-xl bg-mh-surface pl-9 pr-10"
+        className="h-12 min-h-[48px] w-full rounded-full border-border/80 bg-mh-surface pl-10 pr-10 text-base shadow-sm focus-visible:ring-mh-primary/30"
       />
       {query ? (
         <button

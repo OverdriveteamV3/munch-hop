@@ -47,7 +47,7 @@ export default function LandingPage() {
               Log in
             </Button>
             <Button
-              className="h-11 min-h-[44px] rounded-xl bg-mh-primary hover:bg-mh-primary-hover"
+              className="h-11 min-h-[44px] rounded-full bg-mh-primary hover:bg-mh-primary-hover"
               render={<Link href="/register" />}
             >
               Sign up
@@ -69,7 +69,7 @@ export default function LandingPage() {
             </p>
             <Button
               size="lg"
-              className="h-12 rounded-xl bg-mh-primary px-6 hover:bg-mh-primary-hover"
+              className="h-12 rounded-full bg-mh-primary px-8 hover:bg-mh-primary-hover"
               render={<Link href="/customer" />}
             >
               Start ordering
@@ -97,9 +97,9 @@ export default function LandingPage() {
             const Icon = entry.icon;
             return (
               <Link key={entry.href} href={entry.href} className="group">
-                <Card className="h-full rounded-xl border-border shadow-sm transition-shadow group-hover:shadow-md">
+                <Card className="h-full rounded-2xl border-border/80 mh-shadow-card transition-shadow group-hover:shadow-md">
                   <CardContent className="flex h-full flex-col gap-3 p-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-mh-primary-soft">
                       <Icon className="h-5 w-5 text-mh-primary" />
                     </div>
                     <div>

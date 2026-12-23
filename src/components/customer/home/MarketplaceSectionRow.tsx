@@ -18,18 +18,16 @@ export function MarketplaceSectionRow({
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-mh-text">{title}</h2>
+        <h2 className="text-base font-bold text-mh-text">{title}</h2>
         {seeAllHref ? (
           <Link href={seeAllHref} className="text-sm font-medium text-mh-primary">
             See all
           </Link>
         ) : null}
       </div>
-      <div className="flex gap-3 overflow-x-auto pb-1 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-3 md:overflow-visible">
         {merchants.map((merchant) => (
-          <div key={merchant.id} className="w-[260px] shrink-0 md:w-auto">
-            <StoreCard merchant={merchant} compact />
-          </div>
+          <StoreCard key={merchant.id} merchant={merchant} compact className="min-w-0" />
         ))}
       </div>
     </section>

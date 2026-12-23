@@ -41,9 +41,9 @@ export function CustomerSearch() {
       <SearchBar value={query} onChange={setQuery} className="max-w-xl" />
       <section className="space-y-4">
         <h2 className="text-sm font-semibold text-mh-text">Stores</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           {filteredMerchants.map((m) => (
-            <StoreCard key={m.id} merchant={m} />
+            <StoreCard key={m.id} merchant={m} compact className="min-w-0" />
           ))}
         </div>
       </section>

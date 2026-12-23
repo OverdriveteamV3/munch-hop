@@ -392,10 +392,15 @@ const productImage = (type: string) =>
 
 let productCounter = 0;
 
+/** Maps product id → catalog tag for demo photo pools (see demo-media-catalog). */
+export const jacksonHeightsProductTypes: Record<string, string> = {};
+
 export const jacksonHeightsProducts: Product[] = productSeeds.map((seed) => {
   productCounter += 1;
+  const id = `prod-jh-${productCounter}`;
+  jacksonHeightsProductTypes[id] = seed.productType;
   return {
-    id: `prod-jh-${productCounter}`,
+    id,
     merchantId: seed.merchantId,
     name: seed.name,
     description: seed.description,

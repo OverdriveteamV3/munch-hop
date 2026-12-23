@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:validate": "node scripts/validate-db-schema.mjs"
+    "db:validate": "node scripts/validate-db-schema.mjs",
+    "demo:media": "node scripts/build-demo-media-catalog.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

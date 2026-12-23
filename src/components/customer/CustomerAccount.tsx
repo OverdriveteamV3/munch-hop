@@ -3,12 +3,10 @@
 import { DemoRoleSwitcher } from "@/components/layout/DemoRoleSwitcher";
 import { SectionIntro } from "@/components/pages/SectionIntro";
 import { useDemoSessionStore } from "@/stores/use-demo-session-store";
-import { useFavoritesStore } from "@/stores/use-favorites-store";
 import { Card, CardContent } from "@/components/ui/card";
 
 export function CustomerAccount() {
   const user = useDemoSessionStore((s) => s.currentUser());
-  const favoriteCount = useFavoritesStore((s) => s.merchantIds.length);
 
   return (
     <div className="space-y-6">
@@ -16,13 +14,12 @@ export function CustomerAccount() {
         title="Account"
         description="Profile details from the active demo role (not secure authentication)."
       />
-      <Card className="rounded-xl border-border shadow-sm">
+      <Card className="rounded-2xl border-border/80 mh-shadow-card">
         <CardContent className="space-y-3 p-4 text-sm">
           <CardRow label="Name" value={`${user.firstName} ${user.lastName}`} />
           <CardRow label="Email" value={user.email} />
           <CardRow label="Phone" value={user.phone} />
           <CardRow label="Role" value={user.role} />
-          <CardRow label="Saved stores" value={String(favoriteCount)} />
         </CardContent>
       </Card>
       <div className="lg:hidden">

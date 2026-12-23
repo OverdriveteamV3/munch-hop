@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useResolvedProduct } from "@/hooks/use-resolved-demo-media";
 import { breakpoints, useMediaQuery } from "@/hooks/use-media-query";
 import { useAddToCartContext } from "@/components/providers/add-to-cart-provider";
 import type { Product, SubstitutionPreference } from "@/types/domain";
@@ -65,6 +66,7 @@ function ProductDetailBody({
   product: Product;
   onClose: () => void;
 }) {
+  const resolved = useResolvedProduct(product);
   const { tryAdd } = useAddToCartContext();
   const [quantity, setQuantity] = useState(1);
   const [instructions, setInstructions] = useState("");
@@ -74,17 +76,17 @@ function ProductDetailBody({
   return (
     <div className="space-y-4">
       <div className="relative mx-auto aspect-square w-full max-w-[220px] overflow-hidden rounded-xl bg-muted">
-        <Image src={product.imageUrl} alt="" fill className="object-contain p-4" />
+        <Image src={resolved.imageUrl} alt="" fill className="object-contain p-4" />
       </div>
       <div>
-        <p className="text-lg font-semibold text-mh-text">{product.name}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{product.description}</p>
+        <p className="text-lg font-semibold text-mh-text">{resolved.name}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{resolved.description}</p>
         <p className="mt-2 text-xl font-semibold text-mh-primary">
-          ${product.price.toFixed(2)}
+          ${resolved.price.toFixed(2)}
         </p>
-        {product.quantityAvailable !== undefined ? (
+        {resolved.quantityAvailable !== undefined ? (
           <p className="mt-1 text-xs text-muted-foreground">
-            ~{product.quantityAvailable} available (demo inventory)
+            ~{resolved.quantityAvailable} available (demo inventory)
           </p>
         ) : null}
         {!product.inStock ? (
@@ -142,15 +144,15 @@ function ProductDetailBody({
         <Button
           type="button"
           className="h-11 min-h-[44px] flex-1 rounded-xl bg-mh-primary hover:bg-mh-primary-hover"
-          disabled={!product.inStock}
+          disabled={!resolved.inStock}
           onClick={() => {
-            const added = tryAdd(product, {
+            const added = tryAdd(resolved, {
               quantity,
               specialInstructions: instructions || undefined,
               substitutionPreference: substitution,
             });
             if (added) {
-              ToastNotification.success("Added to cart", product.name);
+              ToastNotification.success("Added to cart", resolved.name);
               onClose();
             }
           }}

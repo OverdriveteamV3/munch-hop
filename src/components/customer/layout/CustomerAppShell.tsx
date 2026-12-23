@@ -16,7 +16,7 @@ interface CustomerAppShellProps {
 
 export function CustomerAppShell({ children }: CustomerAppShellProps) {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-mh-surface">
       <CustomerMarketplaceHeader />
       <div className="flex flex-1">
         <Suspense fallback={<div className="hidden w-14 shrink-0 md:block md:w-56" />}>
@@ -36,7 +36,7 @@ export function CustomerAppShell({ children }: CustomerAppShellProps) {
       </div>
       <PersistentCartBar />
       <Suspense fallback={null}>
-        <MobileBottomNav items={customerNav} />
+        <MobileBottomNav items={customerNav} variant="customer" />
       </Suspense>
     </div>
   );

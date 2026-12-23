@@ -6,6 +6,7 @@ import { ToastNotification } from "@/components/shared/ToastNotification";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useResolvedMerchant } from "@/hooks/use-resolved-demo-media";
 import { useMarketplaceProducts } from "@/hooks/use-marketplace-products";
 import { useAddToCartContext } from "@/components/providers/add-to-cart-provider";
 import { useFavoritesStore } from "@/stores/use-favorites-store";
@@ -19,14 +20,15 @@ interface StorefrontViewProps {
 }
 
 export function StorefrontView({ merchant }: StorefrontViewProps) {
-  const products = useMarketplaceProducts(merchant.id);
+  const store = useResolvedMerchant(merchant);
+  const products = useMarketplaceProducts(store.id);
   const [menuQuery, setMenuQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("Popular");
   const [detailProduct, setDetailProduct] = useState<Product | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const { tryAdd } = useAddToCartContext();
   const toggleFavorite = useFavoritesStore((s) => s.toggle);
-  const isFavorite = useFavoritesStore((s) => s.isFavorite(merchant.id));
+  const isFavorite = useFavoritesStore((s) => s.isFavorite(store.id));
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const categories = useMemo(() => {
@@ -67,14 +69,14 @@ export function StorefrontView({ merchant }: StorefrontViewProps) {
   return (
     <div className="space-y-5">
       <div className="relative h-40 overflow-hidden rounded-xl bg-muted md:h-48">
-        <Image src={merchant.coverImageUrl} alt="" fill className="object-cover" priority />
+        <Image src={store.coverImageUrl} alt="" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
         <Button
           type="button"
           size="icon"
           variant="secondary"
           className="absolute top-3 right-3 h-10 w-10 rounded-full"
-          onClick={() => toggleFavorite(merchant.id)}
+          onClick={() => toggleFavorite(store.id)}
         >
           <Heart
             className={cn(
@@ -87,25 +89,25 @@ export function StorefrontView({ merchant }: StorefrontViewProps) {
 
       <div className="flex gap-3">
         <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border bg-mh-surface">
-          <Image src={merchant.logoUrl} alt="" fill className="object-cover" />
+          <Image src={store.logoUrl} alt="" fill className="object-cover" />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="text-xl font-semibold text-mh-text">{merchant.name}</h1>
-          <p className="text-sm text-muted-foreground">{merchant.description}</p>
-          <p className="text-xs text-muted-foreground">{merchant.address}</p>
+          <h1 className="text-xl font-semibold text-mh-text">{store.name}</h1>
+          <p className="text-sm text-muted-foreground">{store.description}</p>
+          <p className="text-xs text-muted-foreground">{store.address}</p>
           <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-              {merchant.rating} ({merchant.reviewCount})
+              <Star className="h-3.5 w-3.5 fill-mh-rating text-mh-rating" />
+              {store.rating} ({store.reviewCount})
             </span>
             <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5" />~{merchant.distanceBlocks} blocks (simulated)
+              <MapPin className="h-3.5 w-3.5" />~{store.distanceBlocks} blocks (simulated)
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" />
-              {merchant.deliveryEtaMin}–{merchant.deliveryEtaMax} min
+              {store.deliveryEtaMin}–{store.deliveryEtaMax} min
             </span>
-            <Badge variant="outline">{merchant.isOpen ? "Open" : "Closed"}</Badge>
+            <Badge variant="outline">{store.isOpen ? "Open" : "Closed"}</Badge>
           </div>
         </div>
       </div>
@@ -178,7 +180,7 @@ export function StorefrontView({ merchant }: StorefrontViewProps) {
                           type="button"
                           size="sm"
                           className="h-10 rounded-xl bg-mh-primary hover:bg-mh-primary-hover"
-                          disabled={!product.inStock || !merchant.isOpen}
+                          disabled={!product.inStock || !store.isOpen}
                           onClick={() => {
                             if (tryAdd(product)) {
                               ToastNotification.success("Added", product.name);

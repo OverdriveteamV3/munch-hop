@@ -19,9 +19,9 @@ import { merchantDeliveryFeeCents } from "@/lib/pricing/merchant-fees";
 import { useCartStore } from "@/stores/use-cart-store";
 import type { SubstitutionPreference } from "@/types/domain";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ResolvedProductImage } from "@/components/demo/ResolvedProductImage";
 import { useMemo } from "react";
 
 const subLabels: Record<SubstitutionPreference, string> = {
@@ -108,9 +108,11 @@ export function CartView() {
             className="rounded-xl border border-border bg-mh-surface p-3"
           >
             <div className="flex gap-3">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-                <Image src={item.imageUrl} alt="" fill className="object-contain p-2" />
-              </div>
+              <ResolvedProductImage
+                productId={item.productId}
+                fallback={item.imageUrl}
+                className="h-16 w-16 shrink-0 rounded-lg"
+              />
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-mh-text">{item.name}</p>
                 <p className="text-sm text-muted-foreground">

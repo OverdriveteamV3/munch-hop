@@ -13,7 +13,7 @@ import { formatMoney } from "@/lib/money";
 import { isActiveStatus } from "@/lib/orders/transitions";
 import { useOrdersStore } from "@/stores/use-orders-store";
 import { Headphones, Phone } from "lucide-react";
-import Image from "next/image";
+import { ResolvedProductImage } from "@/components/demo/ResolvedProductImage";
 import Link from "next/link";
 
 interface OrderTrackingViewProps {
@@ -97,12 +97,11 @@ export function OrderTrackingView({ orderId }: OrderTrackingViewProps) {
               {order.items.map((item) => (
                 <li key={item.productId} className="flex gap-3 text-sm">
                   {item.imageUrl ? (
-                    <Image
-                      src={item.imageUrl}
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="h-12 w-12 rounded-lg border border-border object-cover"
+                    <ResolvedProductImage
+                      productId={item.productId}
+                      fallback={item.imageUrl}
+                      className="h-12 w-12 shrink-0 rounded-lg border border-border"
+                      imageClassName="object-cover p-0"
                     />
                   ) : (
                     <div className="h-12 w-12 rounded-lg bg-muted" />

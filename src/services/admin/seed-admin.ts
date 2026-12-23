@@ -10,7 +10,7 @@ import type {
 export function seedPlatformSettings(): PlatformSettings {
   return {
     brandName: "Munch Hop",
-    primaryColor: "#16A34A",
+    primaryColor: "#7C00FF",
     serviceFeePercent: 5,
     merchantCommissionPercent: 8,
     minOrderCents: 800,

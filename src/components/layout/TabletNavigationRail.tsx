@@ -53,8 +53,9 @@ export function TabletNavigationRail({ items }: TabletNavigationRailProps) {
       <nav className="flex-1 space-y-1 px-2 pb-4" aria-label="Section">
         {items.map((item) => {
           const active =
-            pathname === item.href ||
-            (item.href !== "/" && pathname.startsWith(item.href));
+            item.href === "/customer"
+              ? pathname === "/customer"
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
           const Icon = item.icon;
           return (
             <Link
@@ -63,7 +64,7 @@ export function TabletNavigationRail({ items }: TabletNavigationRailProps) {
               className={cn(
                 "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-accent text-mh-primary"
+                  ? "bg-mh-primary-soft font-semibold text-mh-primary"
                   : "text-muted-foreground hover:bg-muted hover:text-mh-text",
               )}
               title={collapsed ? item.label : undefined}

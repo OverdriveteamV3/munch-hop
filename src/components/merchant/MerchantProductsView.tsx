@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useResolvedProductImage } from "@/hooks/use-resolved-demo-media";
 import { useMerchantId } from "@/hooks/use-merchant-id";
 import { useMerchantStore } from "@/stores/use-merchant-store";
 import type { MerchantCatalogProduct } from "@/types/merchant-ops";
@@ -49,10 +50,39 @@ export function MerchantProductsView() {
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((product) => (
-          <article key={product.id} className="rounded-xl border bg-card p-3">
+          <MerchantProductCard
+            key={product.id}
+            product={product}
+            merchantId={merchantId}
+            upsertProduct={upsertProduct}
+            archiveProduct={archiveProduct}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MerchantProductCard({
+  product,
+  merchantId,
+  upsertProduct,
+  archiveProduct,
+}: {
+  product: MerchantCatalogProduct;
+  merchantId: string;
+  upsertProduct: (product: MerchantCatalogProduct) => void;
+  archiveProduct: (merchantId: string, productId: string) => void;
+}) {
+  const imageSrc = useResolvedProductImage(
+    product.id,
+    product.imageUrl || "/marketplace/products/pizza.svg",
+  );
+  return (
+    <article className="rounded-xl border bg-card p-3">
             <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-lg bg-muted">
               <Image
-                src={product.imageUrl || "/marketplace/products/pizza.svg"}
+                src={imageSrc}
                 alt=""
                 fill
                 className="object-cover"
@@ -104,10 +134,7 @@ export function MerchantProductsView() {
             >
               Archive
             </Button>
-          </article>
-        ))}
-      </div>
-    </div>
+    </article>
   );
 }
 

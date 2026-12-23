@@ -26,14 +26,16 @@ export function CustomerAddressMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex max-w-full min-h-[44px] items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 text-left text-sm outline-none hover:bg-muted">
-        <MapPin className="h-4 w-4 shrink-0 text-mh-primary" />
-        <span className="min-w-0 flex-1 truncate font-medium text-mh-text">
+      <DropdownMenuTrigger className="inline-flex max-w-full min-h-[44px] w-full items-center gap-2 rounded-full border border-border bg-mh-surface px-4 py-2 text-left text-sm shadow-sm outline-none transition-shadow hover:shadow-md">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mh-primary-soft">
+          <MapPin className="h-4 w-4 text-mh-primary" />
+        </span>
+        <span className="min-w-0 flex-1 truncate font-semibold text-mh-text">
           {deliveryAddress}
         </span>
         <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="center" className="w-80">
+      <DropdownMenuContent align="start" className="w-80">
         <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
           Delivery addresses
         </p>

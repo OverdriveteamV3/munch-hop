@@ -1,28 +1,21 @@
 "use client";
 
 import { StoreCard } from "@/components/cards/StoreCard";
+import { MarketplaceSearchFilters } from "@/components/customer/search/MarketplaceSearchFilters";
 import { MarketplaceSearchField } from "@/components/customer/search/MarketplaceSearchField";
 import { ProductDetailPanel } from "@/components/customer/product/ProductDetailPanel";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { marketplaceCategories } from "@/config/marketplace-categories";
 import {
   searchMerchants,
   searchProducts,
   type SortOption,
 } from "@/services/marketplace/search";
+import { useResolvedProducts } from "@/hooks/use-resolved-demo-media";
 import type { MarketplaceCategorySlug, Product } from "@/types/domain";
 import { Package, Store } from "lucide-react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { useSearchHistoryStore } from "@/stores/use-search-history-store";
 
@@ -62,7 +55,7 @@ function MarketplaceSearchContent() {
     [query, category, maxDistance, openOnly, sort],
   );
 
-  const productResults = useMemo(
+  const productResultsRaw = useMemo(
     () =>
       searchProducts({
         query,
@@ -74,6 +67,7 @@ function MarketplaceSearchContent() {
       }),
     [query, category, maxDistance, maxPrice, inStockOnly, sort],
   );
+  const productResults = useResolvedProducts(productResultsRaw);
 
   const syncUrl = (nextQuery: string) => {
     const sp = new URLSearchParams();
@@ -102,94 +96,21 @@ function MarketplaceSearchContent() {
         }}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
-        <aside className="space-y-4 rounded-xl border border-border bg-mh-surface p-4">
-          <p className="text-sm font-semibold text-mh-text">Filters</p>
-          <div className="space-y-2">
-            <Label>Category</Label>
-            <Select
-              value={category}
-              onValueChange={(v) => setCategory(v as MarketplaceCategorySlug | "all")}
-            >
-              <SelectTrigger className="h-10 rounded-xl">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All categories</SelectItem>
-                {marketplaceCategories.map((c) => (
-                  <SelectItem key={c.slug} value={c.slug}>
-                    {c.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <Label>Max distance (blocks)</Label>
-            <Select
-              value={maxDistance}
-              onValueChange={(v) => v && setMaxDistance(v)}
-            >
-              <SelectTrigger className="h-10 rounded-xl">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {["2", "4", "6", "8"].map((n) => (
-                  <SelectItem key={n} value={n}>
-                    ~{n} blocks (simulated)
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <Label>Max price</Label>
-            <Select value={maxPrice} onValueChange={(v) => v && setMaxPrice(v)}>
-              <SelectTrigger className="h-10 rounded-xl">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {["10", "20", "30", "50"].map((n) => (
-                  <SelectItem key={n} value={n}>
-                    ${n}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <label className="flex min-h-[44px] items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-[#16A34A]"
-              checked={inStockOnly}
-              onChange={(e) => setInStockOnly(e.target.checked)}
-            />
-            In stock only
-          </label>
-          <label className="flex min-h-[44px] items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-[#16A34A]"
-              checked={openOnly}
-              onChange={(e) => setOpenOnly(e.target.checked)}
-            />
-            Open merchants only
-          </label>
-          <div className="space-y-2">
-            <Label>Sort</Label>
-            <Select value={sort} onValueChange={(v) => setSort(v as SortOption)}>
-              <SelectTrigger className="h-10 rounded-xl">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="relevance">Relevance</SelectItem>
-                <SelectItem value="distance">Distance</SelectItem>
-                <SelectItem value="price_low">Price: low to high</SelectItem>
-                <SelectItem value="price_high">Price: high to low</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </aside>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,280px)_1fr]">
+        <MarketplaceSearchFilters
+          category={category}
+          maxDistance={maxDistance}
+          maxPrice={maxPrice}
+          inStockOnly={inStockOnly}
+          openOnly={openOnly}
+          sort={sort}
+          onCategoryChange={setCategory}
+          onMaxDistanceChange={setMaxDistance}
+          onMaxPriceChange={setMaxPrice}
+          onInStockOnlyChange={setInStockOnly}
+          onOpenOnlyChange={setOpenOnly}
+          onSortChange={setSort}
+        />
 
         <div className="space-y-4">
           <div className="flex gap-2">
@@ -219,9 +140,9 @@ function MarketplaceSearchContent() {
                 description="Try widening distance or changing category filters."
               />
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
                 {merchantResults.map((m) => (
-                  <StoreCard key={m.id} merchant={m} />
+                  <StoreCard key={m.id} merchant={m} compact className="min-w-0" />
                 ))}
               </div>
             )

@@ -29,7 +29,7 @@ export function PurchasingCardScreen() {
         description="Demo virtual card for in-store buying on purchase-required deliveries. Separate from your earnings wallet."
       />
 
-      <div className="relative mx-auto max-w-md overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-lime-500 p-6 text-white shadow-xl">
+      <div className="relative mx-auto max-w-md overflow-hidden rounded-2xl mh-gradient p-6 text-white shadow-xl mh-shadow-soft">
         <div className="flex items-start justify-between">
           <div>
             <p className="text-xs font-medium uppercase tracking-widest text-white/80">

@@ -10,6 +10,7 @@ import {
   Map,
   Megaphone,
   Package,
+  Heart,
   Search,
   Settings,
   ShoppingBag,
@@ -32,8 +33,9 @@ export interface NavItem {
 
 export const customerNav: NavItem[] = [
   { label: "Home", href: "/customer", icon: Home },
-  { label: "Search", href: "/customer/search", icon: Search },
+  { label: "Browse", href: "/customer/search", icon: Search },
   { label: "Orders", href: "/customer/orders", icon: ShoppingBag },
+  { label: "Favorites", href: "/customer/favorites", icon: Heart },
   { label: "Account", href: "/customer/account", icon: User },
 ];
 

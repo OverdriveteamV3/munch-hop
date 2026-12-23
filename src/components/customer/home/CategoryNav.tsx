@@ -1,36 +1,111 @@
 "use client";
 
-import { marketplaceCategories } from "@/config/marketplace-categories";
-import type { MarketplaceCategorySlug } from "@/types/domain";
 import { cn } from "@/lib/utils";
+import type { MarketplaceCategorySlug } from "@/types/domain";
+import type { LucideIcon } from "lucide-react";
+import {
+  Candy,
+  CupSoda,
+  Grid2x2,
+  IceCreamCone,
+  Pizza,
+  ShoppingBasket,
+  Store,
+  UtensilsCrossed,
+} from "lucide-react";
 import Link from "next/link";
 
+export type HomeCategoryFilter =
+  | MarketplaceCategorySlug
+  | "all"
+  | "candy"
+  | "ice-cream";
+
+const showcaseCategories: {
+  label: string;
+  slug: HomeCategoryFilter;
+  icon: LucideIcon;
+  /** Full search browse when "all" */
+  href?: string;
+}[] = [
+  { label: "Food", slug: "delis", icon: UtensilsCrossed },
+  { label: "Bodega", slug: "bodegas", icon: Store },
+  { label: "Pizza", slug: "pizza", icon: Pizza },
+  { label: "Drinks", slug: "drinks", icon: CupSoda },
+  { label: "Groceries", slug: "groceries", icon: ShoppingBasket },
+  { label: "Candy", slug: "candy", icon: Candy },
+  { label: "Ice cream", slug: "ice-cream", icon: IceCreamCone },
+  { label: "More", slug: "all", icon: Grid2x2, href: "/customer/search" },
+];
+
 interface CategoryNavProps {
-  active?: MarketplaceCategorySlug | "all";
+  selected: HomeCategoryFilter;
+  onSelect: (slug: HomeCategoryFilter) => void;
 }
 
-export function CategoryNav({ active = "all" }: CategoryNavProps) {
+export function CategoryNav({ selected, onSelect }: CategoryNavProps) {
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-semibold text-mh-text">Categories</p>
-      <div className="-mx-1 flex gap-2 overflow-x-auto pb-1 md:mx-0 md:grid md:grid-cols-5 md:gap-2 md:overflow-visible lg:grid-cols-5 xl:grid-cols-10">
-        {marketplaceCategories.map((cat) => {
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-base font-bold text-mh-text">Categories</h2>
+        {selected !== "all" ? (
+          <button
+            type="button"
+            className="text-xs font-semibold text-mh-primary hover:underline"
+            onClick={() => onSelect("all")}
+          >
+            Clear filter
+          </button>
+        ) : null}
+      </div>
+      <div className="-mx-1 flex gap-4 overflow-x-auto pb-1 md:mx-0 md:justify-between md:overflow-visible">
+        {showcaseCategories.map((cat) => {
           const Icon = cat.icon;
-          const selected = active === cat.slug;
+          const isSelected = selected === cat.slug;
+          const inner = (
+            <>
+              <span
+                className={cn(
+                  "flex h-14 w-14 items-center justify-center rounded-full ring-1 transition-transform",
+                  isSelected
+                    ? "bg-mh-primary text-white ring-mh-primary shadow-md"
+                    : "bg-mh-primary-soft text-mh-primary ring-mh-primary/10 hover:scale-105",
+                )}
+              >
+                <Icon className="h-6 w-6" strokeWidth={2} />
+              </span>
+              <span
+                className={cn(
+                  "text-center text-xs font-semibold",
+                  isSelected ? "text-mh-primary" : "text-mh-text",
+                )}
+              >
+                {cat.label}
+              </span>
+            </>
+          );
+
+          if (cat.href && cat.slug === "all" && !isSelected) {
+            return (
+              <Link
+                key={cat.label}
+                href={cat.href}
+                className="flex w-[72px] shrink-0 flex-col items-center gap-2 md:w-auto md:flex-1"
+              >
+                {inner}
+              </Link>
+            );
+          }
+
           return (
-            <Link
-              key={cat.slug}
-              href={`/customer/search?category=${cat.slug}`}
-              className={cn(
-                "flex min-h-[44px] min-w-[120px] shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition-colors md:min-w-0",
-                selected
-                  ? "border-mh-primary bg-accent text-mh-primary"
-                  : "border-border bg-mh-surface text-mh-text hover:bg-muted",
-              )}
+            <button
+              key={cat.label}
+              type="button"
+              onClick={() => onSelect(isSelected && cat.slug !== "all" ? "all" : cat.slug)}
+              className="flex w-[72px] shrink-0 flex-col items-center gap-2 md:w-auto md:flex-1"
             >
-              <Icon className="h-4 w-4 shrink-0" />
-              <span className="truncate">{cat.label}</span>
-            </Link>
+              {inner}
+            </button>
           );
         })}
       </div>

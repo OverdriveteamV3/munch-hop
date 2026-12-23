@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
 import { useCartStore } from "@/stores/use-cart-store";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
-import Image from "next/image";
+import { ResolvedProductImage } from "@/components/demo/ResolvedProductImage";
 import Link from "next/link";
 import { EmptyState } from "@/components/shared/EmptyState";
 
@@ -32,9 +32,12 @@ export function TabletCartPanel() {
           <ul className="space-y-3">
             {items.map((item) => (
               <li key={item.productId} className="flex gap-2 rounded-lg border border-border p-2">
-                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-muted">
-                  <Image src={item.imageUrl} alt="" fill className="object-contain p-1" />
-                </div>
+                <ResolvedProductImage
+                  productId={item.productId}
+                  fallback={item.imageUrl}
+                  className="h-12 w-12 shrink-0 rounded-md"
+                  imageClassName="p-1"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{item.name}</p>
                   <p className="text-xs text-muted-foreground">${item.price.toFixed(2)}</p>
