@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Munch Hop
 
-## Getting Started
+Hyperlocal delivery and merchant operations demo built with **Next.js 16** (App Router). Customer, merchant, workforce, and master admin experiences run in the browser with persisted Zustand stores and seeded demo data.
 
-First, run the development server:
+## Local setup (UI)
 
 ```bash
+npm install
+cp .env.example .env.local   # optional — defaults work for demo UI
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Surface | Path |
+|---------|------|
+| Customer marketplace | `/customer` |
+| Merchant portal | `/merchant` |
+| Workforce (courier / auditor) | `/workforce` |
+| Master administration | `/admin` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The UI does **not** require a database for local demo use.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Next.js development server |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm run test` | Vitest (dispatch, schema validation) |
+| `npm run db:validate` | Verify SQL migrations define required tables |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Backend & infrastructure (Phase 11)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Production-oriented backend preparation lives alongside the app **without replacing** existing interfaces:
 
-## Deploy on Vercel
+- **Architecture**: [docs/architecture/README.md](docs/architecture/README.md)
+- **Security**: [docs/architecture/security.md](docs/architecture/security.md)
+- **PostgreSQL migrations**: [db/migrations/](db/migrations/) (RDS + PostGIS target)
+- **Server modules**: `src/server/` — typed services, Zod validation, mock default registry
+- **Payment adapters**: `src/server/providers/payments/` — Stripe Payments, Connect, Issuing (**mock default**; `FINANCIAL_LIVE_MODE=false`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Optional local database
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Install PostgreSQL with PostGIS, set `DATABASE_URL` in `.env.local`, and apply migrations in order (see [db/README.md](db/README.md)).
+
+### AWS target (documentation only)
+
+Intended production stack:
+
+- AWS Cognito, API Gateway (REST + WebSocket)
+- ECS Fargate services
+- Amazon RDS PostgreSQL + PostGIS
+- S3, SQS, ElastiCache
+
+**This repo does not provision AWS resources or deploy without explicit authorization.**
+
+## Project structure
+
+```
+src/
+  app/           # Routes (customer, merchant, workforce, admin)
+  components/    # UI by surface
+  stores/        # Zustand client state (current data layer)
+  services/demo/ # Seed catalogs and fixtures
+  server/        # Future API/service boundary (mocks today)
+  lib/           # Domain logic, analytics, dispatch
+db/migrations/   # SQL schema
+docs/architecture/
+```
+
+## License
+
+Private — demo application.
